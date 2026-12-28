@@ -1,0 +1,6 @@
+networkx
+pandas
+matplotlib
+openpyxl
+# Upstream fix for CVE-2026-137940 pending a patched PyPI release.
+Pillow @ https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.zip
