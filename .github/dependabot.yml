@@ -2,10 +2,11 @@ version: 2
 updates:
 - package-ecosystem: github-actions
   directory: /
-  schedule: &id001
+  schedule:
     interval: weekly
   open-pull-requests-limit: 3
 - package-ecosystem: pip
   directory: /
-  schedule: *id001
+  schedule:
+    interval: weekly
   open-pull-requests-limit: 3
