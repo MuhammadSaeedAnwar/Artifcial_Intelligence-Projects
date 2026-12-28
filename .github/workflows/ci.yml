@@ -29,6 +29,8 @@ jobs:
         pipx run ruff check --select E9,F63,F7,F82 .
     - name: Install dependencies
       run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y libjpeg-dev zlib1g-dev
         python -m pip install -r requirements.txt
         python -m pip check
     - name: Run tests
@@ -53,6 +55,8 @@ jobs:
         python-version: '3.12'
     - name: Audit resolved dependencies
       run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y libjpeg-dev zlib1g-dev
         python -m pip install -r requirements.txt
         python -m pip list --format=freeze --exclude pip > "$RUNNER_TEMP/resolved.txt"
         pipx run pip-audit -s osv --disable-pip -r "$RUNNER_TEMP/resolved.txt" --no-deps
